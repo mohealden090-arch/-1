@@ -10,8 +10,11 @@ def get_updates(offset):
   return response.json()
 
 
-def send_message(chat_id, text):
-  requests.post(f"{URL}sendMessage", data={"chat_id": chat_id, "text": text})
+def send_message(chat_id, text, reply_markup=None):
+  payload = {"chat_id": chat_id, "text": text}
+  if reply_markup:
+    payload["reply_markup"] = reply_markup
+  requests.post(f"{URL}sendMessage", json=payload)
 
 
 def main():
@@ -25,7 +28,18 @@ def main():
         chat_id = update["message"]["chat"]["id"]
         text = update["message"].get("text")
         if text:
-          send_message(chat_id, f"أهلاً بك! لقد أرسلت: {text}")
+          # تجهيز الأزرار التفاعلية
+          menu = {
+              "inline_keyboard": [[
+                  {"text": "مرحباً بك 🌟", "callback_data": "btn_hello"},
+                  {"text": "معلومات البوت ℹ️", "callback_data": "btn_info"},
+              ]]
+          }
+          send_message(
+              chat_id,
+              f"أهلاً بك! لقد أرسلت: {text}\nاختر إجراءً من القائمة:",
+              reply_markup=menu,
+          )
     time.sleep(1)
 
 
