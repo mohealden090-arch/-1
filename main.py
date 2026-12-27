@@ -1,7 +1,7 @@
 import time
 import requests
 
-TOKEN = "YOUR_BOT_TOKEN_HERE"  # ضع التوكن هنا
+TOKEN = "9043931146:AAFNgp7f7wvTFFxDrw6kIXz_eWOL8bWDvBk"  # ضع التوكن هنا
 URL = f"https://api.telegram.org/bot{TOKEN}/"
 
 
