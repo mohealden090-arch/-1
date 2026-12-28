@@ -1,3 +1,5 @@
+import time
+
 import requests
 
 TOKEN = '9043931146:AAFNgp7f7wvTFFxDrw6kIXz_eWOL8bWDvBk'
