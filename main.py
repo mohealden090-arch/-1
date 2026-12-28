@@ -1,7 +1,7 @@
 import taim
 import requests
 
-TOKEN = '9043931146:AAFNgp7f7wvTFFxDrw6kIXz_eWOL8bWDvBk'
+TOKEN = '9043931146:AAHzBnDbWY3EVav-VhnVFJATbsD6c10XdOw'
 URL = f'https://api.telegram.org/bot{TOKEN}/'
 
 
